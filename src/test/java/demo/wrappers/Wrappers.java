@@ -19,4 +19,21 @@ public class Wrappers {
     /*
      * Write your selenium wrappers here
      */
+
+    WebDriver driver;
+
+    public void clickElement(WebElement e){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(e));
+        e.click();
+    }
+
+    public void sendData(WebElement e, String s){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOf(e));
+        e.sendKeys(s);
+    }
+
+    
 }
+
